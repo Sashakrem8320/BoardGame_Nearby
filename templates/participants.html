@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Участники</h2>
+<form method="get" class="search">
+    <input type="text" name="q" value="{{ q }}" placeholder="Поиск по городу, играм, имени">
+    <button type="submit" class="btn">Найти</button>
+</form>
+<div class="cards">
+    {% for p in participants %}
+    <article class="card">
+        <img src="{{ url_for('static', filename='uploads/' ~ p['photo']) }}" alt="Фото">
+        <h3>{{ p['name'] }}, {{ p['age'] }}</h3>
+        <p><b>Город:</b> {{ p['city'] }}</p>
+        <p><b>Любимые игры:</b> {{ p['favorite_games'] }}</p>
+        <p>{{ p['about'] }}</p>
+        <p><b>Контакт:</b> {{ p['contact'] }}</p>
+    </article>
+    {% else %}
+    <p>Пока анкет нет.</p>
+    {% endfor %}
+</div>
+{% endblock %}

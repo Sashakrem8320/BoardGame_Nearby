@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+    <h1>Поиск людей для настольных игр</h1>
+    <p>Создай анкету участника или предложи свою игру. Люди могут откликнуться, и после отклика увидят твой контакт.</p>
+    <div class="buttons">
+        <a class="btn" href="{{ url_for('participant_new') }}">Я участник</a>
+        <a class="btn btn-2" href="{{ url_for('offer_new') }}">Я собираю игру</a>
+    </div>
+</section>
+{% endblock %}

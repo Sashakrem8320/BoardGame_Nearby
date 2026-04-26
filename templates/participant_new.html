@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Анкета участника</h2>
+<form method="post" enctype="multipart/form-data" class="form">
+    <p><b>Профиль:</b> {{ user['name'] }} ({{ user['contact'] }})</p>
+    <label>Возраст<input type="text" name="age" required></label>
+    <label>Город<input type="text" name="city" required></label>
+    <label>Любимые настолки<input type="text" name="favorite_games" required></label>
+    <label>О себе<textarea name="about" required></textarea></label>
+    <label>Фотография<input type="file" name="photo" accept=".png,.jpg,.jpeg,.gif,.webp" required></label>
+    <button type="submit" class="btn">Сохранить анкету</button>
+</form>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="card card-one">
+    <img src="{{ url_for('static', filename='uploads/' ~ offer['host_photo']) }}" alt="Фото">
+    <h2>{{ offer['title'] }}</h2>
+    <p><b>Игра:</b> {{ offer['game_name'] }}</p>
+    <p><b>Город:</b> {{ offer['city'] }}</p>
+    <p><b>Игроков нужно:</b> {{ offer['players_needed'] }}</p>
+    <p><b>Когда:</b> {{ offer['play_time'] }}</p>
+    <p>{{ offer['details'] }}</p>
+    <p><b>Организатор:</b> {{ offer['host_name'] }}</p>
+    {% if show_contact %}
+        <p class="contact-open"><b>Контакт организатора:</b> {{ offer['host_contact'] }}</p>
+    {% else %}
+        <p>Контакт скрыт. Отправьте отклик, чтобы открыть контакт.</p>
+    {% endif %}
+</article>
+
+<h3>Откликнуться</h3>
+{% if current_user %}
+<form method="post" class="form">
+    <p><b>Вы откликаетесь как:</b> {{ current_user['name'] }} ({{ current_user['contact'] }})</p>
+    <label>Сообщение<textarea name="message" required></textarea></label>
+    <button type="submit" class="btn">Отправить отклик</button>
+</form>
+{% else %}
+<p>Чтобы откликнуться, нужно <a href="{{ url_for('login') }}">войти</a>.</p>
+{% endif %}
+
+<h3>Отклики</h3>
+<div class="responses">
+    {% for r in responses %}
+    <div class="response">
+        <p><b>{{ r['responder_name'] }}</b></p>
+        <p>{{ r['message'] }}</p>
+        <p><b>Контакт:</b> {{ r['responder_contact'] }}</p>
+    </div>
+    {% else %}
+    <p>Откликов пока нет.</p>
+    {% endfor %}
+</div>
+{% endblock %}

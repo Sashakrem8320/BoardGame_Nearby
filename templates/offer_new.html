@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Предложить игру</h2>
+<form method="post" enctype="multipart/form-data" class="form">
+    <p><b>Организатор:</b> {{ user['name'] }} ({{ user['contact'] }})</p>
+    <label>Название объявления<input type="text" name="title" required></label>
+    <label>Во что играете<input type="text" name="game_name" required></label>
+    <label>Город<input type="text" name="city" required></label>
+    <label>Сколько игроков нужно<input type="text" name="players_needed" required></label>
+    <label>Когда игра<input type="text" name="play_time" required></label>
+    <label>Описание<textarea name="details" required></textarea></label>
+    <label>Фотография организатора<input type="file" name="host_photo" accept=".png,.jpg,.jpeg,.gif,.webp" required></label>
+    <button type="submit" class="btn">Создать предложение</button>
+</form>
+{% endblock %}

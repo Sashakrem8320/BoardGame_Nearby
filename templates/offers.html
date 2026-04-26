@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Предложения игры</h2>
+<form method="get" class="search">
+    <input type="text" name="q" value="{{ q }}" placeholder="Поиск по городу, игре, названию">
+    <button type="submit" class="btn">Найти</button>
+</form>
+<div class="cards">
+    {% for o in offers %}
+    <article class="card">
+        <img src="{{ url_for('static', filename='uploads/' ~ o['host_photo']) }}" alt="Фото">
+        <h3>{{ o['title'] }}</h3>
+        <p><b>Игра:</b> {{ o['game_name'] }}</p>
+        <p><b>Город:</b> {{ o['city'] }}</p>
+        <p><b>Игроков нужно:</b> {{ o['players_needed'] }}</p>
+        <p><b>Когда:</b> {{ o['play_time'] }}</p>
+        <a class="btn" href="{{ url_for('offer_detail', offer_id=o['id']) }}">Открыть</a>
+    </article>
+    {% else %}
+    <p>Пока предложений нет.</p>
+    {% endfor %}
+</div>
+{% endblock %}

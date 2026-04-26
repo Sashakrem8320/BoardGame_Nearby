@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Настолки рядом</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="top">
+    <a href="{{ url_for('index') }}" class="logo">Настолки рядом</a>
+    <nav class="menu">
+        <a href="{{ url_for('participants') }}">Участники</a>
+        <a href="{{ url_for('offers') }}">Предложения</a>
+        <a href="{{ url_for('participant_new') }}">Создать анкету</a>
+        <a href="{{ url_for('offer_new') }}">Предложить игру</a>
+        {% if current_user %}
+            <span class="user-tag">{{ current_user['name'] }}</span>
+            <a href="{{ url_for('logout') }}">Выйти</a>
+        {% else %}
+            <a href="{{ url_for('login') }}">Войти</a>
+            <a href="{{ url_for('register') }}">Регистрация</a>
+        {% endif %}
+    </nav>
+</header>
+<main class="wrap">
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <div class="flash-box">
+                {% for message in messages %}
+                    <div class="flash">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+</main>
+</body>
+</html>
